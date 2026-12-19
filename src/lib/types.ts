@@ -1,0 +1,15 @@
+export type Label='simulated'|'reported'|'verified'|'live';
+export type Mode='logistics'|'wheelchair'|'pedestrian'|'emergency';
+export type LL=[number,number];
+export type RoadDamageReportStatus='new'|'reviewed'|'resolved';
+export type RoadDamageSeverity='low'|'medium'|'high'|'critical';
+export interface Obstacle{id:string;type:string;pos:LL;label:Label;note:string;severity:RoadDamageSeverity;time:string;confidence?:number;model?:string;reportStatus?:RoadDamageReportStatus}
+export type SignalColor='red'|'yellow'|'green'|'unknown';
+export interface TrafficSignalObservation{id:string;state:SignalColor;confidence:number;cameraLocation:LL|null;observedAt:number}
+export interface Alert{id:string;title:string;severity:'info'|'warning'|'critical';label:Label;ack:boolean;time:string}
+export interface Poi{id:string;name:string;kind:'hospital'|'warehouse'|'depot';pos:LL}
+export interface Barrier{label:string;block:boolean}
+export interface Restriction{label:string;applies:Mode[]}
+export interface RouteAlt{id:string;name:string;path:LL[];distKm:number;barriers:Barrier[];restrictions:Restriction[]}
+export interface Weights{distance:number;time:number;obstacles:number;barriers:number;restrictions:number}
+export interface Ev{alt:RouteAlt;time:number;obstNear:Obstacle[];barriers:Barrier[];restr:Restriction[];blocked:boolean;reason:string;cost:number}
